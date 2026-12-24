@@ -1,4 +1,7 @@
 r_dir_file(hal_health_default, sysfs_battery);
+allow hal_health_default sysfs_battery_writable:file rw_file_perms;
+
+hal_client_domain(hal_health_default, hal_thermal);
 
 # sys.boot_completed
 get_prop(hal_health_default, boot_status_prop)
