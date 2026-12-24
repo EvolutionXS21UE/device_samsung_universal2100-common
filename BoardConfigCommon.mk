@@ -38,10 +38,10 @@ include hardware/samsung_slsi-linaro/config/BoardConfig2100.mk
 ## Kernel source
 TARGET_LINUX_KERNEL_VERSION := 5.4
 TARGET_KERNEL_SOURCE := kernel/samsung/universal2100
-TARGET_KERNEL_CONFIG := \
-    gki_defconfig \
-    samsung/exynos2100.config \
-    samsung/$(TARGET_DEVICE).config
+TARGET_KERNEL_CONFIG := exynos2100-unified_defconfig
+TARGET_KERNEL_ADDITIONAL_FLAGS += \
+    SKIP_FIPS_CRYPTO_INTEGRITY=1 \
+    SKIP_EXYNOS_FMP_INTEGRITY=1
 
 TARGET_KERNEL_NO_GCC := true
 
