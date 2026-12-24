@@ -100,7 +100,7 @@ ro.vendor.hw.use_secure_encoder_only=1
 
 ## Codec2
 ro.vendor.gpu.dataspace=1
-vendor.debug.c2.sbwc.enable=true
+vendor.debug.c2.sbwc.enable=false
 debug.c2.use_dmabufheaps=1
 media.c2.dmabuf.padding=512
 debug.stagefright.c2inputsurface=-1
@@ -152,3 +152,6 @@ ro.apk_verity.mode=2
 
 ## Zygote
 zygote.critical_window.minute=10
+
+# Codec2 AIDL HAL (samsung.hardware.media.c2-service)
+media.c2.hal.selection=aidl
