@@ -1,2 +1,7 @@
 allow system_app sysfs_lcd_writable:dir r_dir_perms;
 allow system_app sysfs_lcd_writable:file rw_file_perms;
+
+# SamsungBiometrics (org.lineageos.biometrics) reads /sys/class/fingerprint/fingerprint/position
+# to compute and send the exact set_fod_rect coordinates to slsi_ts via ISehSysInputDev
+allow system_app sysfs_fingerprint:dir r_dir_perms;
+allow system_app sysfs_fingerprint:file r_file_perms;
