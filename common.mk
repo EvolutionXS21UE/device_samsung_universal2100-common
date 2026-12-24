@@ -85,6 +85,7 @@ PRODUCT_PACKAGES += \
     libhwjpeg
 
 $(call soong_config_set_bool,samsungCameraVars,usage_64bit,true)
+$(call soong_config_set_bool,samsungCameraVars,high_fps_video,true)
 
 PRODUCT_PACKAGES += \
     android.hardware.camera.concurrent.prebuilt.xml \
@@ -100,7 +101,7 @@ PRODUCT_COPY_FILES += \
 
 # Codec2
 PRODUCT_PACKAGES += \
-    samsung.hardware.media.c2@1.2-service \
+    samsung.hardware.media.c2-service \
     libExynosC2H264Dec \
     libExynosC2H264Enc \
     libExynosC2HevcDec \
@@ -117,9 +118,7 @@ PRODUCT_PACKAGES += \
     media_codecs_performance_c2.exynos2100 \
     media_profiles_V1_0.exynos2100
 
-# ConfigStore
-PRODUCT_PACKAGES += \
-    disable_configstore
+# ConfigStore: removed in Android 17 (CP2A), no longer needed
 
 # Display
 PRODUCT_PACKAGES += \
@@ -193,7 +192,7 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.samsung \
     android.hardware.health-service.samsung-recovery
 
-# Lineage Health
+# Lineage Health (ported to vendor.lineage.health AIDL V2: ChargingControl + FastCharge)
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.samsung
 
@@ -242,6 +241,10 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/broadcom/libbt \
     hardware/google/interfaces \
     hardware/google/pixel \
+    hardware/google/pixel/pixelstats \
+    hardware/google/pixel/power-libperfmgr \
+    hardware/google/pixel/thermal \
+    hardware/google/pixel/usb \
     hardware/samsung \
     hardware/samsung_slsi-linaro/exynos/cpboot_v3 \
     hardware/samsung_slsi-linaro/exynos/epic \
@@ -387,3 +390,17 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.aware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.aware.xml \
     frameworks/native/data/etc/android.hardware.wifi.rtt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.rtt.xml
+
+# Open-source IMS (VoLTE + VoWiFi via PhhIms + Iwlan + QualifiedNetworksService)
+PRODUCT_PACKAGES += \
+    Iwlan \
+    QualifiedNetworksService \
+    PhhIms
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-me.phh.ims.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-me.phh.ims.xml
+
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.dbg.volte_avail_ovr=1 \
+    persist.dbg.wfc_avail_ovr=1 \
+    persist.dbg.allow_ims_off=1
