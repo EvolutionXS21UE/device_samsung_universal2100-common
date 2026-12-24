@@ -1,0 +1,40 @@
+type hal_sysinput_default, domain;
+type hal_sysinput_default_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(hal_sysinput_default)
+binder_use(hal_sysinput_default)
+add_service(hal_sysinput_default, hal_sysinput_service)
+
+# Input devices and /dev/tspio
+allow hal_sysinput_default input_device:dir r_dir_perms;
+allow hal_sysinput_default input_device:chr_file rw_file_perms;
+allow hal_sysinput_default tspio_device:chr_file rw_file_perms;
+
+# /sys/class/sec touchscreen, display, and key nodes
+allow hal_sysinput_default sysfs:dir r_dir_perms;
+allow hal_sysinput_default sysfs_sec_touchscreen:dir r_dir_perms;
+allow hal_sysinput_default sysfs_sec_touchscreen:file r_file_perms;
+allow hal_sysinput_default sysfs_sec_touchscreen:lnk_file r_file_perms;
+allow hal_sysinput_default sysfs_touchscreen_writable:file rw_file_perms;
+allow hal_sysinput_default sysfs_input_writable:file rw_file_perms;
+allow hal_sysinput_default sysfs_lcd_writable:file rw_file_perms;
+allow hal_sysinput_default sysfs_sec_key:dir r_dir_perms;
+allow hal_sysinput_default sysfs_sec_key:file r_file_perms;
+
+# Allow fingerprint HAL, system_server, and system_app (SamsungBiometrics) to use ISehSysInputDev
+binder_call(hal_fingerprint_default, hal_sysinput_default)
+binder_call(hal_sysinput_default, hal_fingerprint_default)
+allow hal_fingerprint_default hal_sysinput_service:service_manager find;
+
+binder_call(system_server, hal_sysinput_default)
+binder_call(hal_sysinput_default, system_server)
+allow system_server hal_sysinput_service:service_manager find;
+
+binder_call(system_app, hal_sysinput_default)
+binder_call(hal_sysinput_default, system_app)
+allow system_app hal_sysinput_service:service_manager find;
+
+# Device enumeration paths probed at service startup
+allow hal_sysinput_default mnt_vendor_file:dir search;
+allow hal_sysinput_default efs_file:dir search;
+allow hal_sysinput_default sysfs_spen:dir search;
