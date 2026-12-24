@@ -152,3 +152,6 @@ ro.apk_verity.mode=2
 
 ## Zygote
 zygote.critical_window.minute=10
+
+# Codec2 AIDL HAL (samsung.hardware.media.c2-service)
+media.c2.hal.selection=aidl
