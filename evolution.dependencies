@@ -3,25 +3,25 @@
     "remote": "github",
     "repository": "EvolutionXS21UE/vendor_samsung_universal2100-common",
     "target_path": "vendor/samsung/universal2100-common",
-    "branch": "cnb"
+    "branch": "cnb-q2"
   },
   {
     "remote": "github",
     "repository": "EvolutionXS21UE/hardware_samsung",
     "target_path": "hardware/samsung",
-    "branch": "cnb"
+    "branch": "cnb-q2"
   },
   {
     "remote": "github",
     "repository": "EvolutionXS21UE/device_samsung_slsi_sepolicy",
     "target_path": "device/samsung_slsi/sepolicy",
-    "branch": "cnb"
+    "branch": "cnb-q2"
   },
   {
     "remote": "github",
     "repository": "EvolutionXS21UE/hardware_samsung_slsi-linaro_exynos",
     "target_path": "hardware/samsung_slsi-linaro/exynos",
-    "branch": "cnb"
+    "branch": "cnb-q2"
   },
   {
     "remote": "github",
