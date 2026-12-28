@@ -170,7 +170,7 @@ vendor/firmware/liblog.elf
 vendor/firmware/libnn.elf
 
 ## NFC
-vendor/firmware/nfc/libsn100u_fw.so:vendor/lib64/libsn100u_fw.so
+vendor/firmware/nfc/libsn100u_fw.so:vendor/lib64/libsn100u_fw.so;EXTRACT_ONLY;FILEGROUP=sn100u_fw_default
 
 ## Gatekeeper
 vendor/lib64/hw/gatekeeper.exynos2100.so
