@@ -6,3 +6,24 @@
 
 soong_namespace {
 }
+
+// Kati sees every exported Soong install rule before product overrides.
+// Select the regional input here so only one module installs this filename.
+cc_prebuilt_library_shared {
+    name: "libsn100u_fw",
+    owner: "samsung",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: select(soong_config_variable("universal2100", "sn100u_firmware"), {
+                "p3sks": ["//vendor/samsung/p3sks:sn100u_fw_p3sks"],
+                default: ["//vendor/samsung/universal2100-common:sn100u_fw_default"],
+            }),
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}

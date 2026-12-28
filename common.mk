@@ -268,7 +268,8 @@ PRODUCT_PACKAGES += \
 
 # NFC
 PRODUCT_PACKAGES += \
-    android.hardware.nfc-service.nxp
+    android.hardware.nfc-service.nxp \
+    libsn100u_fw
 
 PRODUCT_PACKAGES += \
     com.android.nfc_extras \
