@@ -119,6 +119,10 @@ vendor.sec.rild.libpath=/vendor/lib64/libsec-ril.so
 
 ## Power HAL
 vendor.powerhal.disp.idle_support=false
+# No framebuffer idle notification. Match the touch timer for short taps
+# and honor longer framework requests without adding a 650 ms tail.
+vendor.powerhal.interaction.min=300
+vendor.powerhal.interaction.offset=0
 
 ## NFC
 ro.camera.notify_nfc=1

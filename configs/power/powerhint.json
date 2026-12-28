@@ -65,7 +65,6 @@
       "Values": [
         "0",
         "50",
-        "70",
         "100"
       ],
       "DefaultIndex": 0,
@@ -243,21 +242,9 @@
     },
     {
       "PowerHint": "INTERACTIVE",
-      "Node": "UclampTAMin",
-      "Duration": 0,
-      "Value": "70"
-    },
-    {
-      "PowerHint": "INTERACTIVE",
       "Node": "UclampTALatency",
       "Duration": 0,
       "Value": "1"
-    },
-    {
-      "PowerHint": "INTERACTIVE",
-      "Node": "UclampFgMin",
-      "Duration": 0,
-      "Value": "50"
     },
     {
       "PowerHint": "INTERACTIVE",
@@ -276,12 +263,6 @@
       "Node": "EMSTUNEReqMode",
       "Duration": 0,
       "Value": "0"
-    },
-    {
-      "PowerHint": "INTERACTIVE",
-      "Node": "EMSTUNELevel",
-      "Duration": 0,
-      "Value": "1"
     },
     {
       "PowerHint": "INTERACTIVE",
@@ -424,13 +405,13 @@
     {
       "PowerHint": "CAMERA_LAUNCH",
       "Node": "EMSTUNEReqMode",
-      "Duration": 0,
+      "Duration": 1000,
       "Value": "5"
     },
     {
       "PowerHint": "CAMERA_LAUNCH",
       "Node": "EMSTUNELevel",
-      "Duration": 0,
+      "Duration": 1000,
       "Value": "2"
     },
     {
@@ -444,6 +425,12 @@
       "Node": "GPUMinFreq",
       "Duration": 0,
       "Value": "494000"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "EMSTUNELevel",
+      "Duration": 0,
+      "Value": "1"
     },
     {
       "PowerHint": "INTERACTION",
