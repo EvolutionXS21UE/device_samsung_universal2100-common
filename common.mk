@@ -311,6 +311,7 @@ PRODUCT_PACKAGES += \
 # RIL
 PRODUCT_PACKAGES += \
     cbd \
+    libsec-ril \
     secril_config_svc \
     sehradiomanager.conf.exynos2100 \
     sehradiomanager
@@ -392,14 +393,11 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.aware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.aware.xml \
     frameworks/native/data/etc/android.hardware.wifi.rtt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.rtt.xml
 
-# Open-source IMS (VoLTE + VoWiFi via PhhIms + Iwlan + QualifiedNetworksService)
-PRODUCT_PACKAGES += \
-    Iwlan \
-    QualifiedNetworksService \
-    PhhIms
+# Open-source IMS (VoLTE + VoWiFi): LineageOS ImsStack, ImsMedia, CarrierSettings
+$(call inherit-product, hardware/lineage/generic-ims/ims.mk)
 
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-me.phh.ims.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-me.phh.ims.xml
+PRODUCT_PACKAGES += \
+    CarrierSettingsOverlayExynos2100
 
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.dbg.volte_avail_ovr=1 \

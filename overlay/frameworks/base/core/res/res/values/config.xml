@@ -324,5 +324,12 @@
     <string name="config_wlan_data_service_package" translatable="false">com.google.android.iwlan</string>
     <string name="config_wlan_network_service_package" translatable="false">com.google.android.iwlan</string>
     <string name="config_qualified_networks_service_package" translatable="false">com.android.telephony.qns</string>
+    <!-- IPsec algorithms the kernel provides, for SIP security and IKE (VoWiFi). -->
+    <string-array name="config_optionalIpSecAlgorithms" translatable="false">
+        <item>rfc3686(ctr(aes))</item>
+        <item>xcbc(aes)</item>
+        <item>cmac(aes)</item>
+        <item>rfc7539esp(chacha20,poly1305)</item>
+    </string-array>
 </resources>
 

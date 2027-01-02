@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Applied after the per-carrier settings. -->
+<carrier_config>
+    <!-- Offer VoLTE on every carrier, as earlier builds did. -->
+    <boolean name="carrier_volte_available_bool" value="true" />
+    <!-- The Samsung RIL reports no dedicated-bearer QoS. With preconditions on,
+         ImsStack waits for that report and then releases the call. -->
+    <boolean name="imsvoice.voice_qos_precondition_supported_bool" value="false" />
+</carrier_config>
